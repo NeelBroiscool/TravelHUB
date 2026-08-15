@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Travels - Premium Curated Trails & UPI Payments</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        darkBg: '#090d16',
+                        darkCard: '#111827',
+                        phonepe: '#5f259f', // Signature PhonePe Purple
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Premium dark grid backdrop effect from your original design */
+        .grid-bg {
+            background-color: #090d16;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="grid-bg text-gray-100 font-sans min-h-screen selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out flex items-center p-4 space-x-3 bg-gray-950 border border-white/10 border-l-4 border-brand-500 text-white rounded-2xl shadow-2xl max-w-sm">
+        <span id="toast-icon" class="text-brand-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </span>
+        <p id="toast-message" class="text-xs font-semibold"></p>
+    </div>
+
+    <!-- MAIN NAVIGATION BAR -->
+    <nav class="sticky top-0 z-40 bg-darkBg/80 backdrop-blur-md border-b border-white/5 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-4 items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer self-start md:self-auto" onclick="switchView('explore')">
+                <div class="bg-brand-500 p-2.5 rounded-full flex items-center justify-center text-darkBg shadow-lg shadow-brand-500/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center">
+                        Tourist Travels
+                    </h1>
+                    <p class="text-[9px] font-bold text-brand-500 tracking-widest uppercase">Premium Curated Trails</p>
+                </div>
+            </div>
+
+            <!-- Navigation Actions -->
+            <div class="flex flex-wrap items-center gap-2 md:gap-3 w-full md:w-auto justify-end">
+                <button onclick="switchView('explore')" id="btn-explore" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20 transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    Explore
+                </button>
+                <button onclick="switchView('tickets')" id="btn-tickets" class="px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-white/5 text-gray-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path></svg>
+                    My Tickets
+                    <span id="ticket-badge" class="hidden bg-brand-500 text-darkBg text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="openManualModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/10 hover:border-brand-500/30 text-gray-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    Manual
+                </button>
+                <button onclick="openBugModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-rose-500/10 hover:border-rose-500/30 text-rose-400/80 hover:text-rose-400 transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Report Bug
+                </button>
+                <button onclick="openAdminModal()" id="btn-admin" class="px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-white/5 text-gray-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <svg id="admin-lock-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span id="admin-text">Admin</span>
+                </button>
+                <!-- Close Admin Mode -->
+                <button onclick="logoutAdmin()" id="btn-logout" class="hidden px-3.5 py-1.5 text-xs text-rose-500 hover:text-rose-400 font-bold border border-rose-500/10 hover:border-rose-500/30 rounded-lg transition-all">
+                    Exit Admin
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN BODY CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-8">
+
+        <!-- EXPLORE / PORTAL VIEW -->
+        <div id="view-explore" class="space-y-12">
+            
+            <!-- HERO BANNER SECTION -->
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-gradient-to-br from-black/80 to-transparent">
+                <!-- Large Backdrop Image -->
+                <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40 mix-blend-luminosity hover:scale-105 transition-transform duration-1000" style="background-image: url('https://images.unsplash.com/photo-1506461883276-594a12b11cc3?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent z-10"></div>
+                
+                <!-- Hero Content Box -->
+                <div class="relative z-20 px-6 py-12 md:px-12 md:py-20 lg:w-2/3 space-y-6">
+                    <div class="inline-flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/20 text-brand-500 px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                        Premium Fully Escorted Indian Odysseys
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-6xl font-serif text-white leading-[1.1] font-medium">
+                        Embark on exquisite adventures customized for you.
+                    </h2>
+                    
+                    <p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-xl">
+                        Discover curated elite itineraries blending bespoke comfort with true local immersion. All excursions feature private VIP hosting, luxury transport, and hand-picked premium retreats across majestic Indian states.
+                    </p>
+
+                    <!-- FILTERS CONTROL STRIP -->
+                    <div class="bg-gray-900/95 border border-white/10 rounded-2xl p-4 md:p-3 flex flex-col lg:flex-row gap-4 items-center shadow-xl">
+                        <!-- Search Box -->
+                        <div class="relative w-full lg:flex-1">
+                            <span class="absolute inset-y-0 left-3 flex items-center text-gray-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </span>
+                            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search destination, experience..." class="w-full bg-transparent pl-11 pr-4 py-2.5 text-sm text-white border-0 focus:ring-0 focus:outline-none placeholder-gray-500">
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="hidden lg:block h-8 w-px bg-white/10"></div>
+
+                        <!-- Indian States Filter Dropdown -->
+                        <div class="w-full lg:w-56">
+                            <select id="state-filter" onchange="applyFilters()" class="w-full bg-transparent text-sm text-gray-300 border-0 focus:ring-0 focus:outline-none cursor-pointer py-2">
+                                <option value="ALL STATES" class="bg-gray-900 text-white">All Indian States</option>
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="hidden lg:block h-8 w-px bg-white/10"></div>
+
+                        <!-- Budget range slider -->
+                        <div class="w-full lg:w-72 flex flex-col space-y-1">
+                            <div class="flex justify-between items-center text-[10px] font-bold tracking-widest text-gray-400">
+                                <span>MAX BUDGET</span>
+                                <span class="text-brand-500 text-xs font-semibold" id="budget-display">₹1,50,000</span>
+                            </div>
+                            <input type="range" id="budget-range" min="30000" max="500000" step="10000" value="250000" oninput="updateBudget(this.value)" class="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brand-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TOOLBAR (Activated on correct passcode) -->
+            <div id="admin-toolbar" class="hidden bg-emerald-950/40 border border-brand-500/20 rounded-2xl p-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-brand-500 text-darkBg rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            Admin Mode Active
+                            <span class="text-[10px] bg-brand-500/20 text-brand-400 border border-brand-500/30 px-2 py-0.5 rounded-full font-semibold uppercase">Authorized Console</span>
+                        </h3>
+                        <p class="text-xs text-gray-400">You can upload real trip photos, customize your PhonePe QR code file, and edit package prices with tactile counters.</p>
+                    </div>
+                </div>
+                
+                <!-- Admin Global settings + add button -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                    <!-- Config QR Trigger -->
+                    <button onclick="openConfigurePaymentModal()" class="px-5 py-3 border border-purple-500/30 bg-purple-950/20 hover:bg-purple-950/50 text-purple-300 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m0 11v1m5-6h-1m-11 0h1m2-4h12a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                        Set PhonePe QR File
+                    </button>
+                    <!-- Draft New Package Trigger -->
+                    <button onclick="openAddPackageModal()" class="px-5 py-3 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                        Add New Premium Trail
+                    </button>
+                </div>
+            </div>
+
+            <!-- BUG REPORTS LOG PANEL (Shown inside Admin Dashboard only) -->
+            <div id="admin-bug-toolbar" class="hidden bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <h4 class="text-sm font-bold tracking-wide text-white">Glitch & Bug Reports Queue</h4>
+                    </div>
+                    <button onclick="clearAllBugs()" class="text-xs text-rose-400 hover:text-rose-300 underline">Clear All Reports</button>
+                </div>
+                <div id="bug-reports-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic bugs injected here -->
+                </div>
+                <p id="no-bugs-text" class="text-xs text-gray-500 text-center py-4">No active user bug reports logged.</p>
+            </div>
+
+            <!-- TRAIL CATEGORIES AND GRID VIEW -->
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/5 pb-5">
+                    <!-- Filter categories tabs -->
+                    <div class="flex flex-wrap gap-2" id="filter-tabs"></div>
+                    <!-- Counter displaying dynamic state of listing -->
+                    <div class="text-xs font-semibold text-gray-400" id="results-counter">
+                        Loading beautiful getaways...
+                    </div>
+                </div>
+
+                <!-- CARDS GRID -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="packages-grid"></div>
+
+                <!-- NO RESULTS STATE -->
+                <div id="no-results" class="hidden text-center py-20 bg-gray-950/40 border border-white/5 rounded-3xl space-y-4">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto text-gray-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="text-lg font-bold text-white">No Curated Trails Found</h4>
+                        <p class="text-xs text-gray-400 max-w-sm mx-auto">Try resetting filters, adjusting your maximum budget threshold, or choosing a different Indian state.</p>
+                    </div>
+                    <button onclick="resetFilters()" class="px-4 py-2 text-xs font-semibold bg-white/10 hover:bg-white/15 rounded-lg text-white transition-all">
+                        Reset All Filters
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MY TICKETS PORTAL -->
+        <div id="view-tickets" class="hidden space-y-8">
+            <div class="border-b border-white/5 pb-5">
+                <h2 class="text-3xl font-serif text-white">Your Escorted Itineraries</h2>
+                <p class="text-xs text-gray-400">All purchased and verified VIP passes. Keep this view handy to showcase confirmed bookings to your guides.</p>
+            </div>
+
+            <div id="tickets-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+            <!-- EMPTY TICKETS CONTAINER -->
+            <div id="no-tickets" class="hidden text-center py-24 bg-gray-950/40 border border-white/5 rounded-3xl space-y-4">
+                <div class="w-16 h-16 bg-brand-500/10 rounded-full flex items-center justify-center mx-auto text-brand-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path></svg>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-lg font-bold text-white">No active luxury trips booked yet</h4>
+                    <p class="text-xs text-gray-400 max-w-sm mx-auto">Discover stunning landmarks across India, choose your timeline, and complete transaction with PhonePe checkout.</p>
+                </div>
+                <button onclick="switchView('explore')" class="px-5 py-2.5 text-xs font-bold bg-brand-500 hover:bg-brand-600 text-darkBg rounded-xl transition-all">
+                    Explore Luxury Trails
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FLOATING ADMIN ACTION ICON (Plus Shortcut) -->
+    <button id="floating-plus-btn" onclick="openAddPackageModal()" class="hidden fixed bottom-6 right-6 z-40 p-4 rounded-full bg-brand-500 hover:bg-brand-600 text-darkBg shadow-2xl shadow-brand-500/40 hover:scale-110 active:scale-95 transition-all">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+        </svg>
+    </button>
+
+
+    <!-- MODALS AND OVERLAYS SECTION -->
+
+    <!-- ADMIN AUTHORIZATION GATEWAY -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-md p-6 relative shadow-2xl space-y-6">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif text-white font-medium">Elevated Authority Gate</h3>
+                <p class="text-xs text-gray-400">Unlock the portal management console with your administrator credentials.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">ACCESS PASSCODE</label>
+                    <input type="password" id="admin-pass-input" placeholder="••••" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-center text-xl tracking-widest text-white focus:border-brand-500 focus:outline-none">
+                    <p id="admin-error-msg" class="hidden text-rose-500 text-xs mt-2 text-center font-semibold">Invalid passcode. Unauthorized entry attempt recorded.</p>
+                </div>
+                <button onclick="submitAdminCode()" class="w-full py-3 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl transition-all shadow-lg shadow-brand-500/20">
+                    Unlock Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING CONFIGURATION DRAWER (With FIXED DEPARTURE DATE) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-lg p-6 relative shadow-2xl space-y-5 overflow-y-auto max-h-[90vh]">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/20 text-brand-500 px-3 py-1 rounded-full text-[9px] font-bold tracking-widest uppercase">
+                    Luxury Booking Desk
+                </div>
+                <h3 class="text-2xl font-serif text-white font-medium" id="book-trail-title">Himalayan Expedition</h3>
+                <p class="text-xs text-gray-400">Secure private VIP escort, fine-dining lodgings & expert logistics across premium locations.</p>
+            </div>
+
+            <!-- Booking form setup -->
+            <form id="booking-form" onsubmit="handleBookSubmit(event)" class="space-y-4 text-left">
+                <input type="hidden" id="book-trail-id">
+                
+                <!-- Row 1: Traveller Name, Age, & Gender Input -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">TRAVELLER NAME</label>
+                        <input type="text" id="book-name" required placeholder="Aarav Sharma" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">AGE (YEARS)</label>
+                        <input type="number" id="book-age" required min="1" max="120" placeholder="28" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">GENDER</label>
+                        <select id="book-gender" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none h-[38px] md:h-[42px]">
+                            <option value="" disabled selected>Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer not to say">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2: Email & FIXED DEPARTURE DATE -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">EMAIL ADDRESS</label>
+                        <input type="email" id="book-email" required placeholder="aarav@premium.in" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-brand-500 uppercase mb-2">PRE-SCHEDULED DEPARTURE DATE</label>
+                        <div class="w-full bg-brand-500/10 border border-brand-500/30 rounded-xl px-4 py-2.5 text-xs text-brand-500 font-extrabold flex items-center gap-2 select-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span>October 18, 2026</span>
+                            <span class="text-[9px] bg-brand-500/20 text-brand-400 px-1.5 py-0.5 rounded-full uppercase ml-auto">Premium Season Block</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Guest Counters & State Selection -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">GUESTS COUNT</label>
+                        <!-- Tactile plus and minus adjusters -->
+                        <div class="flex items-center bg-black/40 border border-white/10 rounded-xl h-[42px] overflow-hidden">
+                            <button type="button" onclick="adjustBookingGuests(-1)" class="w-12 h-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 active:bg-white/10 transition-colors font-bold text-lg select-none">-</button>
+                            <span id="book-guests-display" class="flex-1 text-center font-bold text-xs text-brand-500">1 Guest</span>
+                            <button type="button" onclick="adjustBookingGuests(1)" class="w-12 h-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 active:bg-white/10 transition-colors font-bold text-lg select-none">+</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">PAYEE BILLING STATE</label>
+                        <select id="book-user-state" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none h-[42px]">
+                            <option value="" disabled selected>Select Invoicing State</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Disease / Medical Conditions Input Box with Elegant BOOK ICON -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-emerald-400 uppercase mb-2 flex items-center gap-1.5">
+                            <!-- Premium Book / Medical Journal Icon -->
+                            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            Medical History & Pre-existing Diseases
+                        </label>
+                        <textarea id="book-requests" rows="3" placeholder="Please list any chronic illnesses, medical conditions, heart disorders, physical limitations, or allergies (e.g., Diabetes, Asthma, High BP, none) to assist your guide..." class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white focus:border-brand-500 focus:outline-none"></textarea>
+                        <p class="text-[9px] text-gray-500 mt-1">This medical layout replaces standard instruction inputs to guarantee strict emergency readiness by VIP mountain guides.</p>
+                    </div>
+                </div>
+
+                <!-- Price Calculator Breakdown -->
+                <div class="p-4 bg-black/50 border border-white/5 rounded-2xl space-y-2">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        <span>Base Fare:</span>
+                        <span id="book-breakdown-base">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-400">
+                        <span>GST Invoicing (18%):</span>
+                        <span id="book-breakdown-gst">₹0</span>
+                    </div>
+                    <div class="h-px bg-white/5 my-1"></div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Estimated Elite Tariff</p>
+                            <p class="text-[10px] text-gray-500" id="book-rate-info">₹0 / guest</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-400">Total Price</p>
+                            <p class="text-xl font-bold text-brand-500 font-serif" id="book-total-display">₹0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeBookingModal()" class="w-1/3 py-3 border border-white/10 text-gray-400 hover:text-white font-semibold rounded-xl text-xs transition-all">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-2/3 py-3 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                        <span>Go to PhonePe Checkout</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PHONEPE UPI CHECKOUT GATEWAY SANDBOX -->
+    <div id="phonepe-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-phonepe/40 rounded-3xl w-full max-w-md overflow-hidden relative shadow-2xl flex flex-col">
+            <!-- Header Brand PhonePe Design -->
+            <div class="bg-phonepe p-5 flex items-center justify-between text-white relative">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white text-phonepe px-2 py-1 rounded-lg font-black text-xs tracking-wider uppercase flex items-center justify-center">
+                        PhonePe
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold tracking-wide">Secure UPI Checkout</h4>
+                        <p class="text-[10px] text-purple-200">Payment Gateway Sandbox</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 text-[9px] rounded-full border border-emerald-500/40 font-semibold tracking-wider">
+                    SECURE 256-BIT
+                </div>
+            </div>
+
+            <div class="p-6 space-y-6 flex-1 text-center">
+                <!-- Amount Display -->
+                <div>
+                    <span class="text-xs text-gray-400">Paying Merchant: <span class="text-white font-semibold">Tourist Travels Pvt Ltd</span></span>
+                    <h3 id="payment-amount" class="text-3xl font-extrabold text-white mt-2">₹1,50,000</h3>
+                    <p class="text-[10px] text-gray-500 mt-1">Transaction Ref: <span id="payment-ref">TXN93847293</span></p>
+                </div>
+
+                <!-- LIVE DISPLAY FOR QR CODE (User custom file or high-fidelity fallback SVG) -->
+                <div class="bg-white p-4 rounded-2xl inline-block shadow-lg mx-auto border-4 border-phonepe/20 relative group">
+                    <div id="payment-qrcode-container" class="flex items-center justify-center overflow-hidden w-48 h-48">
+                        <!-- Custom PhonePe uploaded file or fallback vector gets placed here -->
+                    </div>
+                    <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
+                        <span class="bg-gray-900/90 text-[9px] text-white py-1 px-3 rounded-md">Scan via PhonePe app to transfer</span>
+                    </div>
+                </div>
+
+                <!-- UPI payment parameters -->
+                <div class="text-xs text-gray-400 space-y-1">
+                    <p class="flex items-center justify-center gap-1.5">
+                        UPI ID: 
+                        <span id="payment-upi-id" class="text-brand-500 font-mono font-bold select-all">touristtravels@ybl</span>
+                        <button onclick="copyMerchantUPI()" class="text-[10px] text-gray-500 hover:text-white underline">Copy</button>
+                    </p>
+                    <p class="text-[10px] text-gray-500">Scan QR or make transfer to the UPI handle to secure the reservation.</p>
+                </div>
+
+                <!-- Simulation Processing Indicator -->
+                <div id="payment-status-box" class="p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                    <span class="text-xs text-amber-200 font-medium font-sans">Waiting for transaction authorization...</span>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="cancelPayment()" class="w-1/3 py-3 border border-white/10 text-gray-400 hover:text-white font-semibold rounded-xl text-xs transition-all">
+                        Decline
+                    </button>
+                    <button type="button" onclick="confirmPaymentSimulate()" class="w-2/3 py-3 bg-phonepe text-white hover:bg-[#4d1d82] font-extrabold rounded-xl text-xs transition-all shadow-lg flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        Simulate Success
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN PANEL - CREATE OR EDIT/UPDATE LUXURY TRAIL MODAL -->
+    <div id="add-package-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-xl p-6 relative shadow-2xl my-8 space-y-6">
+            <button onclick="closeAddPackageModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="space-y-1">
+                <h3 class="text-2xl font-serif text-white font-medium" id="modal-package-title">Draft New Luxury Trail</h3>
+                <p class="text-xs text-gray-400">Craft bespoke experiences. You can upload custom trip files below.</p>
+            </div>
+
+            <form id="add-package-form" onsubmit="handleCreateOrUpdateTrail(event)" class="space-y-4 text-left">
+                <!-- ID Holder for Edit mode -->
+                <input type="hidden" id="edit-package-id">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">TRAIL / TRIP TITLE</label>
+                        <input type="text" id="add-title" required placeholder="Bespoke Munnar Tea Estate Estate" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">TARIFF (INR ₹)</label>
+                        <!-- Tactile pricing adjusters with (+) and (-) buttons -->
+                        <div class="flex items-center bg-black/40 border border-white/10 rounded-xl h-[42px] overflow-hidden">
+                            <button type="button" onclick="adjustAddPrice(-5000)" class="w-12 h-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 active:bg-white/10 transition-colors font-bold text-lg select-none">-</button>
+                            <input type="number" id="add-price" required min="10000" max="1000000" placeholder="120000" class="flex-1 bg-transparent text-center font-bold text-xs text-brand-500 border-0 focus:ring-0 focus:outline-none w-full">
+                            <button type="button" onclick="adjustAddPrice(5000)" class="w-12 h-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 active:bg-white/10 transition-colors font-bold text-lg select-none">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">CATEGORY CATEGORIZATION</label>
+                        <select id="add-category" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                            <option value="ALPINE & PEAKS">Alpine & Peaks</option>
+                            <option value="ART & HERITAGE">Art & Heritage</option>
+                            <option value="COAST & ODYSSEYS">Coast & Odysseys</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">DESTINATION INDIAN STATE</label>
+                        <select id="add-state" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <!-- PICTURE FILE INPUTS OR PRESETS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">TRIP COVER METHOD</label>
+                        <select id="add-image-preset" onchange="toggleCoverSelection()" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                            <option value="preset-1">Swiss Peaks Preset</option>
+                            <option value="preset-2">Kyoto Pagoda Preset</option>
+                            <option value="preset-3">Aegean Coast Preset</option>
+                            <option value="preset-4">Wildlife Safari Preset</option>
+                            <option value="upload">Upload Custom Picture (Local File)...</option>
+                            <option value="custom">Provide Image URL...</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 1: Live Picture file loader -->
+                    <div id="trip-file-upload-wrapper" class="hidden">
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">CHOOSE IMAGE FILE</label>
+                        <div class="relative flex items-center justify-between bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs">
+                            <input type="file" id="add-image-file" accept="image/*" onchange="handleImageFileSelect(event)" class="text-xs text-gray-400 w-full cursor-pointer focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Input 2: External Image URL -->
+                    <div id="custom-image-wrapper" class="hidden">
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">EXTERNAL IMAGE URL</label>
+                        <input type="url" id="add-image-custom" placeholder="https://images.unsplash.com/..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Preview of Trip Image Selected -->
+                <div id="add-image-preview-box" class="hidden p-2 bg-black/40 border border-white/10 rounded-2xl flex items-center space-x-3">
+                    <img id="add-image-preview-img" src="" class="w-12 h-12 object-cover rounded-lg bg-gray-900 border border-white/10" alt="Preview">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400">SELECTED COVER PREVIEW</p>
+                        <p class="text-[9px] text-brand-500">Image successfully loaded & optimized.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">SECONDARY BADGE</label>
+                        <input type="text" id="add-badge" placeholder="E.g., MYSTICAL, EXCLUSIVE" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">HIGHLIGHT REMARK</label>
+                        <input type="text" id="add-highlight" placeholder="E.g., Featured, 5★ Luxury Palace Resort" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">DESCRIPTION</label>
+                    <textarea id="add-description" required rows="3" placeholder="Provide complete tour logs, custom dining events, and travel details..." class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white focus:border-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeAddPackageModal()" class="w-1/3 py-3 border border-white/10 text-gray-400 hover:text-white font-semibold rounded-xl text-xs transition-all">
+                        Discard Draft
+                    </button>
+                    <button type="submit" class="w-2/3 py-3 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20" id="btn-save-package">
+                        Launch Curated Trail
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PHONEPE SETTINGS QR FILE UPLOAD MODAL -->
+    <div id="payment-config-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-md p-6 relative shadow-2xl space-y-6">
+            <button onclick="closeConfigurePaymentModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m0 11v1m5-6h-1m-11 0h1m2-4h12a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif text-white font-medium">Bespoke PhonePe Setup</h3>
+                <p class="text-xs text-gray-400">Configure your direct merchant credentials & PhonePe QR Code file.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Merchant UPI input -->
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">MERCHANT UPI ID HANDLE</label>
+                    <input type="text" id="config-upi-id" placeholder="yourname@ybl" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none font-mono font-bold select-all font-sans">
+                </div>
+
+                <!-- PHONEPE QR CODE FILE UPLOAD -->
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">UPLOAD PERSONAL PHONEPE QR CODE IMAGE</label>
+                    <div class="bg-black/40 border border-dashed border-white/20 hover:border-brand-500/50 rounded-2xl p-4 text-center cursor-pointer transition-colors relative font-sans">
+                        <input type="file" id="config-qr-file" accept="image/*" onchange="handleQRFileSelect(event)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer">
+                        <div class="space-y-2 pointer-events-none">
+                            <svg class="w-8 h-8 mx-auto text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            <p class="text-xs text-gray-300 font-semibold">Click or Drag/Drop QR File here</p>
+                            <p class="text-[10px] text-gray-500">Supports JPEG, PNG & WebP images</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Preview status indicator -->
+                <div id="qr-config-preview-box" class="hidden p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between font-sans">
+                    <div class="flex items-center space-x-2.5">
+                        <img id="qr-config-preview-img" src="" class="w-10 h-10 object-cover rounded-lg bg-white border border-white/10">
+                        <div>
+                            <p class="text-[9px] font-bold text-gray-400">QR CODE DETECTED</p>
+                            <p class="text-[9px] text-brand-500">Live & configured for checkout.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetConfigQR()" class="text-[9px] font-semibold text-rose-500 hover:text-rose-400 underline">Remove</button>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeConfigurePaymentModal()" class="w-1/2 py-3 border border-white/10 text-gray-400 hover:text-white font-semibold rounded-xl text-xs transition-all">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="saveConfigurePayment()" class="w-1/2 py-3 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20">
+                        Save Configurations
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER & ADMIN MANUAL INTERACTIVE MODAL -->
+    <div id="manual-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-2xl p-6 relative shadow-2xl flex flex-col max-h-[85vh]">
+            <button onclick="closeManualModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="space-y-1 pb-4 border-b border-white/5 flex-shrink-0">
+                <h3 class="text-xl font-serif text-white font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    Interactive Portal manual
+                </h3>
+                <p class="text-xs text-gray-400">Step-by-step procedures for Booking, Admin Management & payments.</p>
+            </div>
+
+            <!-- Manual Tabs Navigation -->
+            <div class="flex gap-1.5 border-b border-white/5 py-3 flex-shrink-0">
+                <button onclick="switchManualTab('man-booking')" id="btn-man-booking" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-darkBg transition-all">1. Booking</button>
+                <button onclick="switchManualTab('man-gst')" id="btn-man-gst" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all">2. Taxes & GST</button>
+                <button onclick="switchManualTab('man-payment')" id="btn-man-payment" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all">3. Payments</button>
+                <button onclick="switchManualTab('man-admin')" id="btn-man-admin" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all">4. Admin</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="flex-1 overflow-y-auto py-5 pr-2 space-y-4 text-xs text-gray-300 leading-relaxed">
+                <!-- Tab: Booking -->
+                <div id="man-booking" class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Luxury Trip Booking & Unbooking Guide</h4>
+                    <p>To reserve or cancel a premium tour, follow these steps:</p>
+                    <ul class="list-decimal list-inside space-y-2 pl-2">
+                        <li>Find an adventure on the dashboard and click <strong class="text-emerald-400">Book Custom Trail</strong>.</li>
+                        <li>Provide your name, age, and select your gender from the dropdown array.</li>
+                        <li>Declare any chronic medical diseases or health complications in the secure medical journal box.</li>
+                        <li>Choose your billing state to ensure dynamic GST compliance and click proceed.</li>
+                        <li><strong>To Unbook</strong>: Go to <strong class="text-emerald-400">My Tickets</strong>, find your active itinerary, and click the rose-accented <strong class="text-rose-400">Unbook & Refund Pass</strong> button. The refund gets credited immediately.</li>
+                    </ul>
+                </div>
+
+                <!-- Tab: GST -->
+                <div id="man-gst" class="space-y-3 hidden">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Dynamic GST & Billing Compliance</h4>
+                    <p>Each luxury package is subject to a 18% premium tourism tax calculated using the invoicing state:</p>
+                    <ul class="list-disc list-inside space-y-2 pl-2">
+                        <li><strong>CGST & SGST</strong>: Triggered if your chosen billing state matches the trip's destination state. The tax splits evenly.</li>
+                        <li><strong>IGST</strong>: Triggered for cross-state travel, applying integrated service taxes directly.</li>
+                    </ul>
+                </div>
+
+                <!-- Tab: Payment -->
+                <div id="man-payment" class="space-y-3 hidden">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">PhonePe UPI Integration Sandbox</h4>
+                    <p>Once you click "Proceed to Payment", the secure PhonePe gateway displays:</p>
+                    <ul class="list-disc list-inside space-y-2 pl-2">
+                        <li>A direct merchant UPI handle (e.g. <code class="text-purple-400">touristtravels@ybl</code>) which can be copied directly.</li>
+                        <li>The configured PhonePe payment QR code. If the merchant has uploaded a custom PhonePe QR file, it displays instantly. Otherwise, a premium central branded default QR displays.</li>
+                        <li>Use your PhonePe app on your phone to scan and pay. Click <strong class="text-purple-400">Simulate Success</strong> to confirm.</li>
+                    </ul>
+                </div>
+
+                <!-- Tab: Admin -->
+                <div id="man-admin" class="space-y-3 hidden">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Admin portal Controls</h4>
+                    <p>To access elevated admin tools:</p>
+                    <ul class="list-decimal list-inside space-y-2 pl-2">
+                        <li>Click <strong class="text-emerald-400">Admin</strong> in the top right nav bar and submit your secure authority code.</li>
+                        <li>Draft new trips with dynamic prices, Indian states selectors, and upload real custom photo cover files directly.</li>
+                        <li>Click the <strong class="text-emerald-400">Set PhonePe QR File</strong> button to browse and upload your actual PhonePe payment QR image to capture custom payments.</li>
+                        <li>Inspect and clear reported bugs in real-time from the bug logger panel.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/5 flex justify-end flex-shrink-0">
+                <button onclick="closeManualModal()" class="px-5 py-2.5 bg-brand-500 text-darkBg hover:bg-brand-600 font-extrabold rounded-xl text-xs transition-all">
+                    Understood, Close Manual
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT USER GLITCH / BUG MODAL -->
+    <div id="bug-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-3xl w-full max-w-md p-6 relative shadow-2xl space-y-6">
+            <button onclick="closeBugModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mx-auto animate-pulse">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif text-white font-medium">Report a Portal Glitch</h3>
+                <p class="text-xs text-gray-400">Encountered an issue or mistake? Let us know so our development team can resolve it.</p>
+            </div>
+
+            <form id="bug-report-form" onsubmit="submitBugReport(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">BUG / GLITCH CATEGORY</label>
+                    <select id="bug-category" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                        <option value="UI Rendering">UI Glitch / Layout Mistake</option>
+                        <option value="Payment Gateway">PhonePe Checkout Error</option>
+                        <option value="Booking System">Booking / Date Discrepancy</option>
+                        <option value="Admin Tools">Admin Console Bug</option>
+                        <option value="Other">Other Issues</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">SEVERITY LEVEL</label>
+                        <select id="bug-severity" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-500 focus:outline-none">
+                            <option value="Low">Low (Visual Glitch)</option>
+                            <option value="Medium">Medium (Feature Broken)</option>
+                            <option value="Critical">Critical (Blocker)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">SCREENSHOT (OPTIONAL)</label>
+                        <input type="file" id="bug-screenshot" accept="image/*" class="w-full bg-black/40 border border-white/10 rounded-xl px-2 py-2 text-[10px] text-gray-400 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2">BUG SPECIFICATIONS / REPRODUCTION STEPS</label>
+                    <textarea id="bug-description" required rows="3" placeholder="Explain what went wrong, what you clicked, and how we can reproduce this mistake..." class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white focus:border-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeBugModal()" class="w-1/3 py-3 border border-white/10 text-gray-400 hover:text-white font-semibold rounded-xl text-xs transition-all">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-2/3 py-3 bg-rose-500 text-white hover:bg-rose-600 font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-rose-500/20">
+                        Submit Bug Ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- APP LOGIC -->
+    <script>
+        // Database of all Indian States and Union Territories
+        const indianStates = [
+            "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", 
+            "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", 
+            "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", 
+            "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", 
+            "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", 
+            "Uttar Pradesh", "Uttarakhand", "West Bengal",
+            "Andaman & Nicobar Islands", "Chandigarh", "Dadra & Nagar Haveli & Daman & Diu", 
+            "Delhi", "Jammu & Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+        ].sort();
+
+        // Preset Images Database (High-quality backgrounds)
+        const presetImages = {
+            "preset-1": "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=1974&auto=format&fit=crop",
+            "preset-2": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1974&auto=format&fit=crop",
+            "preset-3": "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1974&auto=format&fit=crop",
+            "preset-4": "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop"
+        };
+
+        // Standard Default Trips Database (Using preset references)
+        const defaultPackages = [
+            {
+                id: "trail-1",
+                title: "Exquisite Engadin Peak Traverse",
+                category: "ALPINE & PEAKS",
+                badge: "ALPINE",
+                highlight: "Featured",
+                price: 120000,
+                state: "Himachal Pradesh",
+                image: presetImages["preset-1"],
+                description: "Witness pristine panoramic Himalayan peaks. Experience premium luxury cottages, high altitude mountain trekking guides, and custom fine dining retreats."
+            },
+            {
+                id: "trail-2",
+                title: "Royal Rajputana Palaces & Desert Duning",
+                category: "ART & HERITAGE",
+                badge: "ROYALTY",
+                highlight: "Featured",
+                price: 145000,
+                state: "Rajasthan",
+                image: presetImages["preset-2"],
+                description: "Delve into centuries-old architectural marvels. Tour royal sandstone palaces in Jodhpur and Udaipur with customized heritage curators."
+            },
+            {
+                id: "trail-3",
+                title: "Sunset Over Backwater Houseboats",
+                category: "COAST & ODYSSEYS",
+                badge: "COASTAL",
+                highlight: "Featured",
+                price: 110000,
+                state: "Kerala",
+                image: presetImages["preset-3"],
+                description: "Explore the magical tranquil backwaters. Your private premium houseboat stay features local chefs serving authentic culinary treats."
+            }
+        ];
+
+        // Global State managers
+        let packages = [];
+        let tickets = [];
+        let bugReports = [];
+        let currentCategory = "ALL TRAILS";
+        let searchQuery = "";
+        let selectedStateFilter = "ALL STATES";
+        let maxBudget = 250000;
+        let isAdmin = false;
+        let activeView = "explore";
+        let bookingGuests = 1;
+
+        // Custom base64 assets
+        let draftUploadedImage = "";
+        let merchantUpiId = "touristtravels@ybl";
+        let merchantCustomQRBase64 = "";
+
+        // Temporary booking transaction state
+        let pendingBooking = null;
+
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromStorage();
+            populateStatesSelects();
+            updateBudget(250000); 
+            renderCategoryTabs();
+            renderPackages();
+            renderTickets();
+            updateTicketBadge();
+        });
+
+        // Load & Save State Utilities
+        function loadFromStorage() {
+            const storedPackages = localStorage.getItem('tourist_travels_packages_v3');
+            if (storedPackages) {
+                packages = JSON.parse(storedPackages);
+            } else {
+                packages = [...defaultPackages];
+                savePackagesToStorage();
+            }
+
+            const storedTickets = localStorage.getItem('tourist_travels_tickets_v3');
+            if (storedTickets) {
+                tickets = JSON.parse(storedTickets);
+            }
+
+            const storedBugs = localStorage.getItem('tourist_travels_bugs');
+            if (storedBugs) {
+                bugReports = JSON.parse(storedBugs);
+            } else {
+                bugReports = [];
+            }
+
+            // Load direct custom PhonePe configuration
+            const storedUpi = localStorage.getItem('tourist_travels_upi_id');
+            if (storedUpi) merchantUpiId = storedUpi;
+
+            const storedQR = localStorage.getItem('tourist_travels_qr_base64');
+            if (storedQR) merchantCustomQRBase64 = storedQR;
+        }
+
+        function savePackagesToStorage() {
+            localStorage.setItem('tourist_travels_packages_v3', JSON.stringify(packages));
+        }
+
+        function saveTicketsToStorage() {
+            localStorage.setItem('tourist_travels_tickets_v3', JSON.stringify(tickets));
+        }
+
+        function saveBugsToStorage() {
+            localStorage.setItem('tourist_travels_bugs', JSON.stringify(bugReports));
+        }
+
+        // Fill Invoicing and Location Dropdowns dynamically
+        function populateStatesSelects() {
+            const stateFilter = document.getElementById('state-filter');
+            const addState = document.getElementById('add-state');
+            const bookUserState = document.getElementById('book-user-state');
+
+            // 1. Navbar State Filter
+            stateFilter.innerHTML = `<option value="ALL STATES" class="bg-gray-900 text-white">All Indian States</option>`;
+            indianStates.forEach(state => {
+                const opt = document.createElement('option');
+                opt.value = state;
+                opt.className = "bg-gray-900 text-white";
+                opt.innerText = state;
+                stateFilter.appendChild(opt);
+            });
+
+            // 2. Add/Edit Tour Package Select
+            addState.innerHTML = `<option value="" disabled selected>Select Destination Indian State</option>`;
+            indianStates.forEach(state => {
+                const opt = document.createElement('option');
+                opt.value = state;
+                opt.className = "bg-gray-900 text-white";
+                opt.innerText = state;
+                addState.appendChild(opt);
+            });
+
+            // 3. User Checkout billing state Select
+            bookUserState.innerHTML = `<option value="" disabled selected>Select Your Billing State</option>`;
+            indianStates.forEach(state => {
+                const opt = document.createElement('option');
+                opt.value = state;
+                opt.className = "bg-gray-900 text-white";
+                opt.innerText = state;
+                bookUserState.appendChild(opt);
+            });
+        }
+
+        // View Toggling
+        function switchView(view) {
+            activeView = view;
+            const exploreView = document.getElementById('view-explore');
+            const ticketsView = document.getElementById('view-tickets');
+            
+            const btnExplore = document.getElementById('btn-explore');
+            const btnTickets = document.getElementById('btn-tickets');
+
+            if (view === 'explore') {
+                exploreView.classList.remove('hidden');
+                ticketsView.classList.add('hidden');
+                
+                btnExplore.className = "px-4 py-2 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20 transition-all flex items-center gap-1.5";
+                btnTickets.className = "px-4 py-2 rounded-full text-xs font-semibold hover:bg-white/5 text-gray-400 hover:text-white transition-all flex items-center gap-1.5";
+            } else {
+                exploreView.classList.add('hidden');
+                ticketsView.classList.remove('hidden');
+                
+                btnExplore.className = "px-4 py-2 rounded-full text-xs font-semibold hover:bg-white/5 text-gray-400 hover:text-white transition-all flex items-center gap-1.5";
+                btnTickets.className = "px-4 py-2 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20 transition-all flex items-center gap-1.5";
+                renderTickets();
+            }
+        }
+
+        // Format Currency dynamically (INR Format)
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Budget Range Updates
+        function updateBudget(val) {
+            maxBudget = parseInt(val);
+            document.getElementById('budget-display').innerText = formatCurrency(maxBudget);
+            applyFilters();
+        }
+
+        // Filter updates
+        function applyFilters() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            selectedStateFilter = document.getElementById('state-filter').value;
+            renderPackages();
+        }
+
+        // Reset all filters back to base state
+        function resetFilters() {
+            document.getElementById('search-input').value = "";
+            searchQuery = "";
+            document.getElementById('budget-range').value = 250000;
+            updateBudget(250000);
+            document.getElementById('state-filter').value = "ALL STATES";
+            selectedStateFilter = "ALL STATES";
+            currentCategory = "ALL TRAILS";
+            renderCategoryTabs();
+            renderPackages();
+        }
+
+        // Render category tabs selector
+        function renderCategoryTabs() {
+            const categories = ["ALL TRAILS", "ALPINE & PEAKS", "ART & HERITAGE", "COAST & ODYSSEYS"];
+            const tabsContainer = document.getElementById('filter-tabs');
+            tabsContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const isActive = cat === currentCategory;
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-lg text-xs font-bold transition-all uppercase tracking-wider ${
+                    isActive 
+                    ? 'bg-white text-darkBg shadow-md' 
+                    : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white'
+                }`;
+                btn.innerText = cat;
+                btn.onclick = () => {
+                    currentCategory = cat;
+                    renderCategoryTabs();
+                    applyFilters();
+                };
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        // Dynamic rendering of trails in custom premium grids
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            const noResults = document.getElementById('no-results');
+            grid.innerHTML = '';
+
+            // Filter packages matching state, budget, and tags
+            const filtered = packages.filter(pkg => {
+                const matchesCategory = currentCategory === "ALL TRAILS" || pkg.category === currentCategory;
+                const matchesSearch = pkg.title.toLowerCase().includes(searchQuery) || pkg.description.toLowerCase().includes(searchQuery);
+                const matchesBudget = pkg.price <= maxBudget;
+                const matchesState = selectedStateFilter === "ALL STATES" || pkg.state === selectedStateFilter;
+                return matchesCategory && matchesSearch && matchesBudget && matchesState;
+            });
+
+            document.getElementById('results-counter').innerText = `Showing ${filtered.length} curated package${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+            } else {
+                grid.classList.remove('hidden');
+                noResults.classList.add('hidden');
+
+                filtered.forEach(pkg => {
+                    const card = document.createElement('div');
+                    card.className = "group relative bg-darkCard/50 border border-white/5 hover:border-brand-500/30 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col";
+                    
+                    let adminActions = '';
+                    if (isAdmin) {
+                        adminActions = `
+                            <div class="absolute top-4 right-4 z-20 flex gap-1.5">
+                                <!-- Duplicate Trip Button -->
+                                <button onclick="event.stopPropagation(); duplicateTrail('${pkg.id}')" class="p-2.5 bg-gray-900/90 hover:bg-white text-gray-400 hover:text-darkBg border border-white/10 rounded-full transition-all shadow-lg hover:scale-105" title="Duplicate Trail">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                                </button>
+                                <!-- Pencil Edit Button -->
+                                <button onclick="event.stopPropagation(); openEditPackageModal('${pkg.id}')" class="p-2.5 bg-brand-500 hover:bg-brand-600 text-darkBg rounded-full transition-all shadow-lg hover:scale-105 active:scale-95" title="Edit/Update Trip">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                </button>
+                                <!-- Delete Button -->
+                                <button onclick="event.stopPropagation(); deleteTrail('${pkg.id}')" class="p-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-full transition-all shadow-lg hover:scale-105 active:scale-95" title="Remove Trail">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    card.innerHTML = `
+                        <!-- Card Image -->
+                        <div class="relative h-64 w-full overflow-hidden bg-gray-950">
+                            ${adminActions}
+                            <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darkCard via-transparent to-black/30 z-10"></div>
+                            
+                            <!-- Location indicator -->
+                            <div class="absolute bottom-4 left-4 z-10 flex flex-wrap gap-2">
+                                <span class="bg-gray-900/90 backdrop-blur-md text-[9px] font-bold text-gray-200 px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1">
+                                    <svg class="w-3 h-3 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    ${pkg.state || "India"}
+                                </span>
+                            </div>
+
+                            <!-- Highlights -->
+                            <div class="absolute top-4 left-4 z-10 flex gap-2">
+                                <span class="bg-gray-900/80 backdrop-blur-md text-[10px] font-extrabold tracking-wider px-3 py-1.5 rounded-md text-white border border-white/10 uppercase">
+                                    ${pkg.badge || 'VIP'}
+                                </span>
+                                ${pkg.highlight ? `
+                                <span class="bg-amber-500/95 text-[10px] font-extrabold tracking-wider px-3 py-1.5 rounded-md text-darkBg uppercase font-semibold">
+                                    ${pkg.highlight}
+                                </span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Card Info -->
+                        <div class="p-6 flex flex-col flex-1 space-y-4">
+                            <div class="space-y-2">
+                                <p class="text-[10px] font-bold tracking-widest text-brand-500 uppercase">${pkg.category}</p>
+                                <h4 class="text-xl font-serif text-white group-hover:text-brand-500 transition-colors font-semibold leading-snug">
+                                    ${pkg.title}
+                                </h4>
+                                <p class="text-xs text-gray-400 leading-relaxed line-clamp-3">
+                                    ${pkg.description}
+                                </p>
+                            </div>
+
+                            <!-- Footer Pricing / CTA -->
+                            <div class="pt-4 border-t border-white/5 flex items-center justify-between mt-auto">
+                                <div>
+                                    <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Premium Package</span>
+                                    <span class="text-lg font-extrabold text-white">${formatCurrency(pkg.price)}</span>
+                                </div>
+                                <button onclick="openBookingModal('${pkg.id}')" class="px-5 py-2.5 bg-brand-500/10 hover:bg-brand-500 hover:text-darkBg text-brand-500 border border-brand-500/20 text-xs font-bold rounded-xl transition-all">
+                                    Book Custom Trail
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // Booking Calculations & Popups
+        function openBookingModal(id) {
+            const trail = packages.find(p => p.id === id);
+            if (!trail) return;
+
+            document.getElementById('book-trail-id').value = trail.id;
+            document.getElementById('book-trail-title').innerText = trail.title;
+            document.getElementById('book-rate-info').innerText = `${formatCurrency(trail.price)} / guest`;
+            
+            // Set guests controller count
+            bookingGuests = 1;
+            updateBookingGuestsDisplay();
+
+            document.getElementById('book-requests').value = "";
+            document.getElementById('book-name').value = "";
+            document.getElementById('book-age').value = "";
+            document.getElementById('book-gender').value = "";
+            document.getElementById('book-email').value = "";
+            document.getElementById('book-user-state').value = "";
+
+            calculateBookingTotal();
+            
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        // Tactile guests counters (+/- toggles)
+        function adjustBookingGuests(step) {
+            bookingGuests += step;
+            if (bookingGuests < 1) bookingGuests = 1;
+            if (bookingGuests > 10) {
+                bookingGuests = 10;
+                showToast("Maximum limit is 10 private passes per booking.");
+            }
+            updateBookingGuestsDisplay();
+            calculateBookingTotal();
+        }
+
+        function updateBookingGuestsDisplay() {
+            document.getElementById('book-guests-display').innerText = bookingGuests === 1 ? "1 Guest" : `${bookingGuests} Guests`;
+        }
+
+        function calculateBookingTotal() {
+            const id = document.getElementById('book-trail-id').value;
+            const trail = packages.find(p => p.id === id);
+            if (!trail) return;
+
+            const baseFare = trail.price * bookingGuests;
+            const gstAmount = Math.round(baseFare * 0.18); // Luxury GST Bracket (18%)
+            const total = baseFare + gstAmount;
+
+            document.getElementById('book-breakdown-base').innerText = formatCurrency(baseFare);
+            document.getElementById('book-breakdown-gst').innerText = formatCurrency(gstAmount);
+            document.getElementById('book-total-display').innerText = formatCurrency(total);
+        }
+
+        // Booking Handshake -> Initiates PhonePe UPI Gate
+        function handleBookSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('book-trail-id').value;
+            const trail = packages.find(p => p.id === id);
+            if (!trail) return;
+
+            const baseFare = trail.price * bookingGuests;
+            const gstAmount = Math.round(baseFare * 0.18);
+
+            // Populate pending checkout draft with Fixed departure date: October 18, 2026
+            pendingBooking = {
+                ticketId: 'TKT-' + Math.floor(100000 + Math.random() * 900000),
+                trailId: trail.id,
+                title: trail.title,
+                image: trail.image,
+                category: trail.category,
+                state: trail.state || "India",
+                name: document.getElementById('book-name').value,
+                age: document.getElementById('book-age').value,
+                gender: document.getElementById('book-gender').value,
+                email: document.getElementById('book-email').value,
+                userState: document.getElementById('book-user-state').value,
+                date: "October 18, 2026", // Fixed premium departure date
+                guests: bookingGuests,
+                requests: document.getElementById('book-requests').value || "None reported",
+                totalPrice: baseFare + gstAmount
+            };
+
+            closeBookingModal();
+            openPhonePeCheckout(pendingBooking);
+        }
+
+        // PHONEPE GATEWAY OVERLAYS & CONTROLS
+        function openPhonePeCheckout(details) {
+            document.getElementById('payment-amount').innerText = formatCurrency(details.totalPrice);
+            document.getElementById('payment-ref').innerText = 'TXN' + Math.floor(100000000 + Math.random() * 900000000);
+            document.getElementById('payment-upi-id').innerText = merchantUpiId;
+
+            const statusBox = document.getElementById('payment-status-box');
+            statusBox.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                <span class="text-xs text-amber-200 font-medium font-sans">Waiting for transaction authorization...</span>
+            `;
+
+            const qrcodeContainer = document.getElementById('payment-qrcode-container');
+            qrcodeContainer.innerHTML = '';
+
+            // Render either user uploaded file or the beautiful fallback PhonePe logo Vector QR Code
+            if (merchantCustomQRBase64) {
+                const img = document.createElement('img');
+                img.src = merchantCustomQRBase64;
+                img.className = "w-full h-full object-contain p-2 rounded-lg";
+                qrcodeContainer.appendChild(img);
+            } else {
+                // High-fidelity fallback SVG QR Vector with central "PP" logo overlay
+                qrcodeContainer.innerHTML = `
+                    <svg class="w-44 h-44 mx-auto" viewBox="0 0 100 100">
+                        <rect width="100" height="100" fill="white"/>
+                        
+                        <!-- Anchors -->
+                        <rect x="5" y="5" width="25" height="25" fill="#5f259f" />
+                        <rect x="10" y="10" width="15" height="15" fill="white" />
+                        <rect x="12" y="12" width="11" height="11" fill="#5f259f" />
+
+                        <rect x="70" y="5" width="25" height="25" fill="#5f259f" />
+                        <rect x="75" y="10" width="15" height="15" fill="white" />
+                        <rect x="77" y="12" width="11" height="11" fill="#5f259f" />
+
+                        <rect x="5" y="70" width="25" height="25" fill="#5f259f" />
+                        <rect x="10" y="75" width="15" height="15" fill="white" />
+                        <rect x="12" y="77" width="11" height="11" fill="#5f259f" />
+                        
+                        <!-- Random blocks -->
+                        <rect x="35" y="5" width="8" height="8" fill="#111" />
+                        <rect x="48" y="5" width="12" height="6" fill="#111" />
+                        <rect x="35" y="20" width="15" height="10" fill="#111" />
+                        <rect x="5" y="35" width="15" height="15" fill="#111" />
+                        <rect x="25" y="45" width="20" height="15" fill="#5f259f" />
+                        <rect x="55" y="35" width="15" height="25" fill="#111" />
+                        <rect x="75" y="35" width="20" height="15" fill="#111" />
+                        <rect x="75" y="55" width="15" height="10" fill="#5f259f" />
+                        <rect x="5" y="55" width="15" height="10" fill="#111" />
+                        <rect x="35" y="75" width="15" height="20" fill="#111" />
+                        <rect x="55" y="75" width="20" height="15" fill="#111" />
+                        <rect x="80" y="75" width="15" height="15" fill="#5f259f" />
+                        
+                        <!-- Core PhonePe Purple center badge -->
+                        <rect x="41" y="41" width="18" height="18" rx="4" fill="#5f259f" />
+                        <text x="50" y="53" fill="white" font-size="8" font-weight="black" text-anchor="middle">PP</text>
+                    </svg>
+                `;
+            }
+
+            document.getElementById('phonepe-modal').classList.remove('hidden');
+        }
+
+        function copyMerchantUPI() {
+            const temp = document.createElement('input');
+            temp.value = merchantUpiId;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Merchant UPI ID copied to clipboard!");
+        }
+
+        function cancelPayment() {
+            if (confirm("Cancel current checkout session? Selected schedule will be lost.")) {
+                document.getElementById('phonepe-modal').classList.add('hidden');
+                pendingBooking = null;
+                showToast("Payment session terminated.");
+            }
+        }
+
+        function confirmPaymentSimulate() {
+            const statusBox = document.getElementById('payment-status-box');
+            statusBox.innerHTML = `
+                <span class="w-4 h-4 rounded-full border-2 border-brand-500 border-t-transparent animate-spin"></span>
+                <span class="text-xs text-brand-400 font-semibold font-sans">Connecting with bank servers...</span>
+            `;
+
+            setTimeout(() => {
+                if (pendingBooking) {
+                    tickets.unshift(pendingBooking);
+                    saveTicketsToStorage();
+                    updateTicketBadge();
+                    
+                    document.getElementById('phonepe-modal').classList.add('hidden');
+                    showToast(`Bespoke Pass issued successfully: ${pendingBooking.title}`);
+                    pendingBooking = null;
+                    switchView('tickets');
+                }
+            }, 1500);
+        }
+
+        // Render My Tickets List (Updated with solid Unbook Button)
+        function renderTickets() {
+            const container = document.getElementById('tickets-container');
+            const noTickets = document.getElementById('no-tickets');
+            container.innerHTML = '';
+
+            if (tickets.length === 0) {
+                container.classList.add('hidden');
+                noTickets.classList.remove('hidden');
+            } else {
+                container.classList.remove('hidden');
+                noTickets.classList.add('hidden');
+
+                tickets.forEach((t, index) => {
+                    const card = document.createElement('div');
+                    card.className = "bg-gray-950 border border-white/5 rounded-3xl p-6 flex flex-col md:flex-row gap-6 relative overflow-hidden";
+                    card.innerHTML = `
+                        <!-- Backlight -->
+                        <div class="absolute -right-24 -bottom-24 w-48 h-48 rounded-full bg-brand-500/5 blur-3xl pointer-events-none"></div>
+                        
+                        <!-- Mini Image -->
+                        <div class="w-full md:w-32 h-32 rounded-2xl overflow-hidden bg-gray-900 flex-shrink-0">
+                            <img src="${t.image}" alt="${t.title}" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Ticket details -->
+                        <div class="flex-1 space-y-4 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex flex-col md:flex-row justify-between items-start gap-2">
+                                    <div>
+                                        <span class="text-[9px] font-bold text-brand-500 tracking-widest uppercase">${t.category} (${t.state})</span>
+                                        <h4 class="text-lg font-serif text-white font-semibold">${t.title}</h4>
+                                        <p class="text-xs text-gray-400 mt-1">Passenger: <span class="text-white">${t.name}</span> <span class="text-gray-500 text-[10px] ml-1.5">(Age: ${t.age || 'N/A'} yrs | Gender: ${t.gender || 'N/A'})</span></p>
+                                    </div>
+                                    <div class="bg-brand-500/10 border border-brand-500/20 text-brand-500 font-mono text-[10px] px-2.5 py-1 rounded-md font-bold self-start md:self-auto">
+                                        ${t.ticketId}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-white/5 text-xs">
+                                    <div>
+                                        <span class="block text-gray-500 text-[10px] uppercase font-bold tracking-wider">DEPARTURE</span>
+                                        <span class="text-gray-200 font-semibold">${t.date}</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-gray-500 text-[10px] uppercase font-bold tracking-wider">TOTAL PASSES</span>
+                                        <span class="text-gray-200 font-semibold">${t.guests} Guest(s)</span>
+                                    </div>
+                                    <div class="col-span-2 md:col-span-1">
+                                        <span class="block text-gray-500 text-[10px] uppercase font-bold tracking-wider">UPI COMPLIANT</span>
+                                        <span class="text-brand-500 font-bold">${formatCurrency(t.totalPrice)}</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <span class="block text-red-400 text-[9px] uppercase font-bold mb-1 flex items-center gap-1">
+                                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                        </svg>
+                                        Reported Chronic Illnesses / Diseases
+                                    </span>
+                                    <p class="text-xs italic text-gray-300 font-sans">"${t.requests || 'None declared'}"</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-4 border-t border-white/5 gap-3">
+                                <span class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    PhonePe Handshake Success
+                                </span>
+                                <!-- Premium tactile unbook & refund controller -->
+                                <button onclick="cancelBooking(${index})" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-darkBg border border-rose-500/20 text-xs font-bold transition-all flex items-center gap-1.5 self-end sm:self-auto shadow-lg shadow-rose-950/20">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    Unbook & Refund Pass
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function cancelBooking(index) {
+            if (confirm("Are you sure you want to cancel this curated travel itinerary? A full refund will be initiated back to your PhonePe account automatically.")) {
+                const removed = tickets.splice(index, 1);
+                saveTicketsToStorage();
+                renderTickets();
+                updateTicketBadge();
+                showToast(`Unbooked successfully! Refund of ${formatCurrency(removed[0].totalPrice)} credited.`);
+            }
+        }
+
+        function updateTicketBadge() {
+            const badge = document.getElementById('ticket-badge');
+            if (tickets.length > 0) {
+                badge.innerText = tickets.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+
+        // INTERACTIVE BUG REPORTING & ADMIN FEED
+        function openBugModal() {
+            document.getElementById('bug-report-form').reset();
+            document.getElementById('bug-modal').classList.remove('hidden');
+        }
+
+        function closeBugModal() {
+            document.getElementById('bug-modal').classList.add('hidden');
+        }
+
+        function submitBugReport(e) {
+            e.preventDefault();
+            
+            const newBug = {
+                id: 'BUG-' + Math.floor(1000 + Math.random() * 9000),
+                category: document.getElementById('bug-category').value,
+                severity: document.getElementById('bug-severity').value,
+                description: document.getElementById('bug-description').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            bugReports.unshift(newBug);
+            saveBugsToStorage();
+            closeBugModal();
+            renderBugsList();
+            showToast(`Bug report submitted successfully! ID: ${newBug.id}`);
+        }
+
+        function renderBugsList() {
+            const container = document.getElementById('bug-reports-list');
+            const placeholder = document.getElementById('no-bugs-text');
+            container.innerHTML = '';
+
+            if (bugReports.length === 0) {
+                placeholder.classList.remove('hidden');
+            } else {
+                placeholder.classList.add('hidden');
+                bugReports.forEach((bug, index) => {
+                    const card = document.createElement('div');
+                    card.className = "p-4 bg-slate-950 border border-white/5 rounded-xl space-y-3 relative";
+                    
+                    let sevColor = "text-amber-400 bg-amber-500/10 border-amber-500/20";
+                    if (bug.severity === 'Critical') sevColor = "text-rose-400 bg-rose-500/10 border-rose-500/20";
+                    if (bug.severity === 'Low') sevColor = "text-blue-400 bg-blue-500/10 border-blue-500/20";
+
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <span class="text-[9px] font-mono font-bold text-gray-500">${bug.id} | ${bug.timestamp}</span>
+                                <h5 class="text-xs font-bold text-white mt-1">${bug.category}</h5>
+                            </div>
+                            <span class="text-[9px] px-2 py-0.5 rounded-full border ${sevColor} font-semibold">${bug.severity}</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 italic font-sans">"${bug.description}"</p>
+                        <button onclick="clearSingleBug(${index})" class="absolute bottom-3 right-3 text-[10px] text-emerald-400 hover:text-emerald-300">Resolve Bug</button>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function clearSingleBug(index) {
+            bugReports.splice(index, 1);
+            saveBugsToStorage();
+            renderBugsList();
+            showToast("Bug resolved and removed from tracking registry.");
+        }
+
+        function clearAllBugs() {
+            if (confirm("Are you sure you want to resolve and archive all submitted user bug reports?")) {
+                bugReports = [];
+                saveBugsToStorage();
+                renderBugsList();
+                showToast("All bug reports solved successfully.");
+            }
+        }
+
+
+        // INTERACTIVE MANUAL SYSTEM
+        function openManualModal() {
+            document.getElementById('manual-modal').classList.remove('hidden');
+            switchManualTab('man-booking');
+        }
+
+        function closeManualModal() {
+            document.getElementById('manual-modal').classList.add('hidden');
+        }
+
+        function switchManualTab(tabId) {
+            const tabs = ['man-booking', 'man-gst', 'man-payment', 'man-admin'];
+            tabs.forEach(t => {
+                const element = document.getElementById(t);
+                const button = document.getElementById('btn-' + t);
+                if (t === tabId) {
+                    element.classList.remove('hidden');
+                    button.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-darkBg transition-all";
+                } else {
+                    element.classList.add('hidden');
+                    button.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all";
+                }
+            });
+        }
+
+
+        // ADMIN DASHBOARD SYSTEMS
+        function openAdminModal() {
+            if (isAdmin) {
+                showToast("You are already authenticated as Admin.");
+                return;
+            }
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-error-msg').classList.add('hidden');
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function submitAdminCode() {
+            const code = document.getElementById('admin-pass-input').value;
+            if (code === "2014") {
+                isAdmin = true;
+                closeAdminModal();
+                updateAdminUI();
+                showToast("Admin console unlocked. Try updating trips or custom QR images!");
+            } else {
+                document.getElementById('admin-error-msg').classList.remove('hidden');
+            }
+        }
+
+        // Logout
+        function logoutAdmin() {
+            isAdmin = false;
+            updateAdminUI();
+            showToast("Admin console locked safely.");
+        }
+
+        function updateAdminUI() {
+            const btnAdmin = document.getElementById('btn-admin');
+            const adminText = document.getElementById('admin-text');
+            const btnLogout = document.getElementById('btn-logout');
+            const adminToolbar = document.getElementById('admin-toolbar');
+            const adminBugToolbar = document.getElementById('admin-bug-toolbar');
+            const floatingPlusBtn = document.getElementById('floating-plus-btn');
+
+            if (isAdmin) {
+                adminText.innerText = "Console Active";
+                btnAdmin.classList.add('bg-emerald-500/10', 'text-brand-500');
+                btnAdmin.classList.remove('hover:bg-white/5', 'text-gray-400');
+                btnLogout.classList.remove('hidden');
+                adminToolbar.classList.remove('hidden');
+                adminBugToolbar.classList.remove('hidden');
+                floatingPlusBtn.classList.remove('hidden');
+                renderBugsList();
+            } else {
+                adminText.innerText = "Admin";
+                btnAdmin.classList.remove('bg-emerald-500/10', 'text-brand-500');
+                btnAdmin.classList.add('hover:bg-white/5', 'text-gray-400');
+                btnLogout.classList.add('hidden');
+                adminToolbar.classList.add('hidden');
+                adminBugToolbar.classList.add('hidden');
+                floatingPlusBtn.classList.add('hidden');
+            }
+            renderPackages();
+        }
+
+        // Package Custom Creation Flow
+        function openAddPackageModal() {
+            document.getElementById('add-package-form').reset();
+            document.getElementById('edit-package-id').value = ""; 
+            
+            document.getElementById('modal-package-title').innerText = "Draft New Luxury Trail";
+            document.getElementById('btn-save-package').innerText = "Launch Curated Trail";
+            
+            draftUploadedImage = ""; // Reset file uploader Cache
+            toggleCoverSelection();
+            document.getElementById('add-package-modal').classList.remove('hidden');
+        }
+
+        // Package Edit Mode Setup
+        function openEditPackageModal(id) {
+            const trail = packages.find(p => p.id === id);
+            if (!trail) return;
+
+            document.getElementById('edit-package-id').value = trail.id;
+            document.getElementById('add-title').value = trail.title;
+            document.getElementById('add-price').value = trail.price;
+            document.getElementById('add-category').value = trail.category;
+            document.getElementById('add-state').value = trail.state || "";
+            document.getElementById('add-badge').value = trail.badge || "";
+            document.getElementById('add-highlight').value = trail.highlight || "";
+            document.getElementById('add-description').value = trail.description;
+
+            const presetSelect = document.getElementById('add-image-preset');
+            const customInput = document.getElementById('add-image-custom');
+
+            // Figure out image display source (Base64 vs Presets vs raw URLs)
+            let isPreset = false;
+            for (let k in presetImages) {
+                if (presetImages[k] === trail.image) {
+                    presetSelect.value = k;
+                    isPreset = true;
+                    break;
+                }
+            }
+
+            if (!isPreset) {
+                if (trail.image.startsWith('data:image/')) {
+                    // Uploaded custom Base64 string
+                    presetSelect.value = "upload";
+                    draftUploadedImage = trail.image;
+                } else {
+                    // External standard URL input
+                    presetSelect.value = "custom";
+                    customInput.value = trail.image;
+                }
+            } else {
+                draftUploadedImage = "";
+            }
+
+            document.getElementById('modal-package-title').innerText = "Update Luxury Trail Details";
+            document.getElementById('btn-save-package').innerText = "Apply Custom Updates";
+
+            toggleCoverSelection();
+            document.getElementById('add-package-modal').classList.remove('hidden');
+        }
+
+        // Close
+        function closeAddPackageModal() {
+            document.getElementById('add-package-modal').classList.add('hidden');
+        }
+
+        // Duplicate existing Trip package template shortcut
+        function duplicateTrail(id) {
+            const trail = packages.find(p => p.id === id);
+            if (!trail) return;
+
+            const copy = {
+                ...trail,
+                id: 'trail-' + Date.now(),
+                title: `${trail.title} (Copy)`
+            };
+
+            packages.unshift(copy);
+            savePackagesToStorage();
+            renderPackages();
+            showToast(`Duplicated template: ${copy.title}`);
+        }
+
+        // Tactile price counters (+/- steps of ₹5,000)
+        function adjustAddPrice(step) {
+            const priceInput = document.getElementById('add-price');
+            let val = parseInt(priceInput.value) || 10000;
+            val += step;
+            if (val < 10000) val = 10000;
+            if (val > 1000000) val = 1000000;
+            priceInput.value = val;
+        }
+
+        // Cover options toggle controller
+        function toggleCoverSelection() {
+            const method = document.getElementById('add-image-preset').value;
+            const fileWrapper = document.getElementById('trip-file-upload-wrapper');
+            const customUrlWrapper = document.getElementById('custom-image-wrapper');
+            const previewBox = document.getElementById('add-image-preview-box');
+            const previewImg = document.getElementById('add-image-preview-img');
+
+            fileWrapper.classList.add('hidden');
+            customUrlWrapper.classList.add('hidden');
+            previewBox.classList.add('hidden');
+
+            document.getElementById('add-image-file').required = false;
+            document.getElementById('add-image-custom').required = false;
+
+            if (method === "upload") {
+                fileWrapper.classList.remove('hidden');
+                document.getElementById('add-image-file').required = !draftUploadedImage; // Only required if not already uploaded
+                if (draftUploadedImage) {
+                    previewImg.src = draftUploadedImage;
+                    previewBox.classList.remove('hidden');
+                }
+            } else if (method === "custom") {
+                customUrlWrapper.classList.remove('hidden');
+                document.getElementById('add-image-custom').required = true;
+            } else {
+                // Preset image selected
+                previewImg.src = presetImages[method];
+                previewBox.classList.remove('hidden');
+            }
+        }
+
+        // PIC INPUT: Handle base64 reader on local file upload
+        function handleImageFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                draftUploadedImage = event.target.result;
+                
+                // Show dynamic cover preview box inside the form
+                const previewImg = document.getElementById('add-image-preview-img');
+                const previewBox = document.getElementById('add-image-preview-box');
+                previewImg.src = draftUploadedImage;
+                previewBox.classList.remove('hidden');
+                showToast("Cover image uploaded & verified.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Launch or update package
+        function handleCreateOrUpdateTrail(e) {
+            e.preventDefault();
+
+            const editId = document.getElementById('edit-package-id').value;
+            const method = document.getElementById('add-image-preset').value;
+            let targetImage = "";
+
+            if (method === "upload") {
+                targetImage = draftUploadedImage || "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=1974&auto=format&fit=crop";
+            } else if (method === "custom") {
+                targetImage = document.getElementById('add-image-custom').value;
+            } else {
+                targetImage = presetImages[method];
+            }
+
+            const trailData = {
+                title: document.getElementById('add-title').value,
+                price: parseFloat(document.getElementById('add-price').value),
+                category: document.getElementById('add-category').value,
+                state: document.getElementById('add-state').value,
+                badge: document.getElementById('add-badge').value || "ELITE",
+                highlight: document.getElementById('add-highlight').value || "Featured",
+                image: targetImage,
+                description: document.getElementById('add-description').value
+            };
+
+            if (editId) {
+                const idx = packages.findIndex(p => p.id === editId);
+                if (idx > -1) {
+                    packages[idx] = { ...packages[idx], ...trailData };
+                    showToast(`Successfully updated: ${trailData.title}`);
+                }
+            } else {
+                const newTrail = {
+                    id: 'trail-' + Date.now(),
+                    ...trailData
+                };
+                packages.unshift(newTrail);
+                showToast(`Launched curated adventure: "${newTrail.title}" successfully!`);
+            }
+
+            savePackagesToStorage();
+            closeAddPackageModal();
+            renderPackages();
+        }
+
+        function deleteTrail(id) {
+            if (confirm("Are you sure you want to completely erase this package?")) {
+                const idx = packages.findIndex(p => p.id === id);
+                if (idx > -1) {
+                    const deleted = packages.splice(idx, 1);
+                    savePackagesToStorage();
+                    renderPackages();
+                    showToast(`Deleted: ${deleted[0].title}`);
+                }
+            }
+        }
+
+
+        // DIRECT PHONEPE SETTINGS & QR IMAGE UPLOAD
+        function openConfigurePaymentModal() {
+            document.getElementById('config-upi-id').value = merchantUpiId;
+            
+            const previewBox = document.getElementById('qr-config-preview-box');
+            const previewImg = document.getElementById('qr-config-preview-img');
+
+            if (merchantCustomQRBase64) {
+                previewImg.src = merchantCustomQRBase64;
+                previewBox.classList.remove('hidden');
+            } else {
+                previewBox.classList.add('hidden');
+            }
+
+            document.getElementById('payment-config-modal').classList.remove('hidden');
+        }
+
+        function closeConfigurePaymentModal() {
+            document.getElementById('payment-config-modal').classList.add('hidden');
+        }
+
+        // PHONEPE QR INPUT: Local QR file base64 loader
+        function handleQRFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                merchantCustomQRBase64 = event.target.result;
+                
+                const previewImg = document.getElementById('qr-config-preview-img');
+                const previewBox = document.getElementById('qr-config-preview-box');
+                previewImg.src = merchantCustomQRBase64;
+                previewBox.classList.remove('hidden');
+                showToast("PhonePe merchant QR registered.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetConfigQR() {
+            merchantCustomQRBase64 = "";
+            document.getElementById('qr-config-preview-box').classList.add('hidden');
+            showToast("Custom QR code discarded. Reverted to Default fallback PhonePe QR.");
+        }
+
+        function saveConfigurePayment() {
+            const upiInput = document.getElementById('config-upi-id').value.trim();
+            if (upiInput) {
+                merchantUpiId = upiInput;
+            }
+
+            localStorage.setItem('tourist_travels_upi_id', merchantUpiId);
+            if (merchantCustomQRBase64) {
+                localStorage.setItem('tourist_travels_qr_base64', merchantCustomQRBase64);
+            } else {
+                localStorage.removeItem('tourist_travels_qr_base64');
+            }
+
+            closeConfigurePaymentModal();
+            showToast("PhonePe payment configurations saved securely.");
+        }
+
+
+        // Toast Alerts System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
